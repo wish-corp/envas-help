@@ -34,8 +34,7 @@ function transformCallout(node: ContainerDirective, file: VFile) {
   if (!label || label.type !== 'paragraph' || !label.data?.directiveLabel) {
     file.fail(`:::${node.name} にはタイトル（:::${node.name}[タイトル]）が必要です`, node);
   }
-  // ParagraphData には hName が無く、オブジェクトリテラルでは余剰プロパティとして弾かれるので Object.assign で渡す
-  label.data = Object.assign({}, label.data, { hName: 'p', hProperties: { className: ['callout-title'] } });
+  label.data = { ...label.data, hName: 'p', hProperties: { className: ['callout-title'] } };
   node.data = { hName: 'div', hProperties: { className: ['callout'], role: 'note' } };
 }
 
