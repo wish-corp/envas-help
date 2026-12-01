@@ -1,9 +1,19 @@
-import type { ElementContent } from 'hast';
+import type { ElementContent, Properties } from 'hast';
 import type { Root } from 'mdast';
 import type { ContainerDirective, LeafDirective } from 'mdast-util-directive';
 import { toString } from 'mdast-util-to-string';
 import { SKIP, visit } from 'unist-util-visit';
 import type { VFile } from 'vfile';
+
+// hName などは mdast-util-to-hast が mdast の Data に型を登録しているが、直接の依存ではないので型が読み込まれない。
+// 同じ型で宣言しておけば、mdast-util-to-hast 側の宣言と合わさっても衝突しない
+declare module 'mdast' {
+  interface Data {
+    hChildren?: ElementContent[] | undefined;
+    hName?: string | undefined;
+    hProperties?: Properties | undefined;
+  }
+}
 
 const CALLOUT_NAMES = new Set(['warning', 'danger']);
 const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
@@ -24,8 +34,7 @@ function transformCallout(node: ContainerDirective, file: VFile) {
   if (!label || label.type !== 'paragraph' || !label.data?.directiveLabel) {
     file.fail(`:::${node.name} にはタイトル（:::${node.name}[タイトル]）が必要です`, node);
   }
-  // ParagraphData には hName が無く、オブジェクトリテラルでは余剰プロパティとして弾かれるので Object.assign で渡す
-  label.data = Object.assign({}, label.data, { hName: 'p', hProperties: { className: ['callout-title'] } });
+  label.data = { ...label.data, hName: 'p', hProperties: { className: ['callout-title'] } };
   node.data = { hName: 'div', hProperties: { className: ['callout'], role: 'note' } };
 }
 
