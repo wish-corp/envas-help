@@ -13,7 +13,7 @@
     "astro": "^7.4.13",
     "hast-util-to-string": "^3.0.1",
     "mdast-util-to-string": "^4.0.0",
-    "pagefind": "^1.5.2",
+    "pagefind": "^1.6.0",
     "remark-breaks": "^4.0.0",
     "remark-directive": "^4.0.0",
     "satori": "^0.63.2",
