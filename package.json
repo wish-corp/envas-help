@@ -17,7 +17,7 @@
     "remark-breaks": "^4.0.0",
     "remark-directive": "^4.0.0",
     "satori": "^0.63.2",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
